@@ -2,7 +2,7 @@
 
 关注我，每天为你精挑细选最优质、最新鲜的推荐算法paper，陪你一起保持进步、不断精进！
 
-> [English version](../pinterest-weight-coding.full.en.md)
+> [English version](pinterest-weight-coding.full.en.md)
 
 ### 论文：Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents
 ### 网址：https://arxiv.org/abs/2611.29613
@@ -19,7 +19,7 @@
 * **DHEN。** Meta 2022 年提出的特征交互模块，这里叠了两层。每层几路并行（注意力、MLP、MaskNet 等，外加一条 shortcut），相加后过 LayerNorm。第 0 层的 shortcut 是一个线性混合矩阵，把 35 个 token 混成 16 个；第 1 层的 shortcut 原样直通。
 * **输出头。** 三个头共用一个偏置，线上召回只用其中一个（检索头）。
 
-![pic](../../imgs/pinterest-weight-coding-dhen.png)
+![pic](../imgs/pinterest-weight-coding-dhen.png)
 
 （左边是两个塔，右边展开的是 query 塔的 DHEN。图中 1~5 是本文改动的位置，1 是 LayerNorm 缩放系数 γ，2 是偏置，3 是各个分支，4 是第 0 层把 35 个 token 混成 16 个的混合矩阵，5 是定向调控加在输出头偏置上的方向。）
 
@@ -62,5 +62,5 @@ DHEN 之外，输出头也能单独改，做了两件事。一是把三个头的
 * 入群方法：请您加个人微信lmxhappy，我拉您入群，请备注【公司】（只我个人看，不公开）。
 
 ## 推荐您继续阅读：
-* [A-MLE — 排序模型调优交给Agent，迭代吞吐翻几倍（Meta）](../meta-amle.md)
-* [Astar — 从迭代历史里训一个"提方向"的模型，两周20轮迭代，GMV +4.86%（阿里）](../ali-astar.md)
+* [A-MLE — 排序模型调优交给Agent，迭代吞吐翻几倍（Meta）](meta-amle.md)
+* [Astar — 从迭代历史里训一个"提方向"的模型，两周20轮迭代，GMV +4.86%（阿里）](ali-astar.md)

@@ -1,12 +1,12 @@
-# Pinterest: no retraining, an LLM agent edits the production model's weights directly; two-tower retrieval recall@10 +15 points
+# Pinterest: an LLM edits a two-tower model
 
 > [中文版](pinterest-weight-coding.md)
 
 ### Paper: Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents
 ### Link: https://arxiv.org/abs/2611.29613
 ### Company: Pinterest
-### Idea: weight editing, bias correction, gradient-free search, LLM agent
-### Area: auto-research
+### Idea: bias correction
+### Area: auto-research, two-tower retrieval
 
 ## Overview:
 For one two-tower retrieval source in Pinterest's related-image recommendation, the paper has an LLM agent read the model and then directly change parameter values, checking each change with forward passes only against the evaluation metric used in production. Concretely, each round the agent tries edits one by one on one part of the data, re-checks them on a second part and keeps only stable edits, then forms hypotheses from them to edit parameters or search values, and finally hands over candidate edited models; engineers decide whether they ship.
@@ -43,11 +43,11 @@ How the first correction works:
 All parameters of the two DHEN layers are re-initialized randomly while the rest keeps its trained weights, and only the mixing matrices and the three LayerNorms are searched. In other words, apart from the searched mixing matrices and LayerNorms, every other DHEN parameter (the millions of weights in the attention, MLP and MaskNet branches) stays at its random initial value.
 
 ## Takeaways:
+* Edit (4) improves results for fresh content; the other four edits are surprising: they modify the network directly, and the metric still goes up.
 
 ## Caveats
 * The paper calls it weight coding, but it makes targeted edits to already-trained weights, which is closer to weight editing.
-* Resetting LayerNorms to defaults, weakening or even deleting branches, and rebuilding the whole interaction layer from random all improve the model. That points to a clear imbalance in the original model (γ squeezed far below 1, branches with net negative contribution). The result says less about how strong weight editing is than about how much room this baseline left. How much room remains in a model with better training settings and architecture is not tested; on PinRec and the ranker, the same kinds of edits do not hold.
 
-## Credibility: production (online A/B with about 10M users per arm for about a week, but it reports only metrics attributed to this retrieval source, with no site-wide metrics or significance tests)
+## Credibility: production
 
-## Recommendation level: practical value
+## Recommendation: worth a look
