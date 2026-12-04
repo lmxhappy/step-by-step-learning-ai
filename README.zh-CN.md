@@ -11,7 +11,7 @@
 这是**解读笔记库，不是代码复现**：每篇讲清楚方法做了什么、线上 A/B 涨了多少、哪里说得比实际强。
 
 ### 🚪 按主题入口（篇数）
-[用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 26 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 2
+[用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 68 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 3
 
 另有 [早期论文清单](./paper-lists/) 15 期（2024 年 10–11 月，只列论文和一句话标签，没有解读）。
 
@@ -148,6 +148,39 @@
   - [Hybrid Music Similarity — 音乐采样相似推荐，元数据超图随机游走 + Word2Vec、音频 Siamese，按属性分列表，仅离线 (韩国电子技术研究院)](./item-to-item/keti-hybrid-music.md)
   - [UAFM — 穿搭逐件补全，共享 Transformer 接策略头（检索下一件）和价值头（TD 估套装潜力、增益不够就停），仅离线 (香港理工大学等)](./item-to-item/polyu-uafm.md)
   - [MRMoCo — 上衣配下装打分，MoCo 记忆库把负样本扩到 512 个 + 风格相同、长得像的下装当弱正样本，仅离线 (东华大学)](./item-to-item/dhu-mrmoco.md)
+  - [HW-GATCR — 互补品推荐，按文本语义和类目树给共购边打分当边权 + 双曲加权 GAT + 按度数加噪的对比学习，仅离线 (内蒙古大学)](./item-to-item/imu-hw-gatcr.md)
+  - [SR-Rec — 互补品推荐，低通/中通两个图滤波器分别学相似和相关，内积 + 双线性各打一个分，成对注意力加权，仅离线 (浙江工业大学)](./item-to-item/zjut-sr-rec.md)
+  - [DRSD — 新闻互补推荐，LLM 每轮提新的文章关系标签 + 门控 + 每个关系一个 CTR 专家，去掉专家验证集 loss 不升就剪掉标签，仅离线 (MicroAd 作者个人工作)](./item-to-item/drsd-news-complementary.md)
+  - [Expedia 相似房源多路召回 — IBKNN（ItemCF）+ 异构图 GNN（查询/候选双向量，链接预测）按路内排名百分位取最大值合并，LightGBM 粗排，Recall@300 +14.8%，仅离线 (Expedia)](./item-to-item/expedia-gnn-hybrid-cg.md)
+  - [Swing / Surprise — 淘宝相似图按「两个用户都点过」计分、按这对用户的共同点击数降权；互补图先圈相关类目、再算带时间衰减的先后购买，用相似图聚类补稀疏，线上 A/B (阿里巴巴)](./item-to-item/alibaba-swing.md)
+  - [TGQ-Former — 京东多模态 i2i，用标题、类目引导模型看主图、避开促销贴纸，两路视觉 token 按通道门控后送进 LLM 出向量，仅离线 (清华、京东)](./item-to-item/jd-tgq-former.md)
+  - [APCL — 个性化穿搭补全，偏好分 + 搭配分用 BPR 训练，用相似用户、相似商品聚合出候选的间接表示，对比学习对齐，仅离线 (香港科技大学)](./item-to-item/hkust-apcl.md)
+  - [TATTOO — 免训练穿搭补全，GPT-4o 按颜色、风格、材质等六个审美维度推理缺的那件，FashionCLIP 融合图文检索，仅离线 (华中科技大学、CMU)](./item-to-item/hust-tattoo.md)
+  - [CCA-Lite — 电子产品配件推荐，TF-IDF 取候选 + 人工类目互补规则过滤 + CCA 两套线性投影对齐主商品和配件，仅离线 (GIET 大学等，印度)](./item-to-item/giet-cca-lite.md)
+  - [DPB-LLM — 套装补全做成选择题，先把用户–商品、套装–商品关系翻译成问答微调 LLM，再用交叉注意力融入 LightGCN 向量，仅离线 (北京邮电大学、清华等)](./item-to-item/bupt-dpb-llm.md)
+  - [上下文 i2i 分解（2013）— 用带时段的隐式反馈张量分解（iTALS、iTALSx）学商品向量，相似度分只在训练时用时段、随时段变化两级，仅离线 (Gravity R&D)](./item-to-item/gravity-ca-i2i-factorization.md)
+  - [多样化相关新闻（2013）— 按实体 Jaccard 圈出相关文章，再按读者评论（实体、情感、评论用户）用贪心最大最小打散，最小哈希 LSH 保实时，仅离线 (QCRI、MIT 等)](./item-to-item/qcri-diverse-related-articles.md)
+  - [冷门商品 i2i（2018）— 用商品到一组热门锚点的距离向量描述商品，由马尔可夫随机场的 Fisher 分数和 Fisher 距离打分，免训练、可融合多种距离，仅离线 (MTA SZTAKI)](./item-to-item/sztaki-fisher-i2i.md)
+  - [CDKG-CE — 多领域知识图谱上的 i2i，实体向量按领域切段、跨领域交叉拼接，ConvKB 式卷积给三元组打分，再按链接预测推荐，不用用户数据，仅离线 (西南交通大学等)](./item-to-item/swjtu-cdkg-ce.md)
+  - [DAEMON — 有向商品图上的相关推荐，每个商品学 source/target 两个向量表达方向，共同浏览边缓解选择偏差，新品按内容接进图，销量+170% (Amazon)](./item-to-item/amazon-daemon.md)
+  - [PF-GNN — 商品图上用变分图自编码器（简化 GCN）学商品向量、按内积推荐，小市场用联邦学习借大市场的经验，仅离线 (AWS 等)](./item-to-item/aws-pf-gnn.md)
+  - [RecoBERT — 没有用户数据的冷启动 i2i，在商品目录上用「标题配不配描述」自监督训练 BERT，推理时标题、描述交叉比较四个相似度，仅离线 (微软)](./item-to-item/microsoft-recobert.md)
+  - [SoundCloud 单曲相似推荐 — 滑动窗口统计前后听过的歌，因子分解机加负采样学向量，顺带加入创作者信息帮长尾，仅离线 (SoundCloud)](./item-to-item/soundcloud-item-item-fm.md)
+  - [DPE-Rec — 扩散语言模型补全套装（生成缺失商品的语义 ID），GRPO 先定大类保多样性，轨迹蒸馏一步填多个 token 提速，仅离线 (亚利桑那州立大学等)](./item-to-item/asu-dpe-rec.md)
+  - [CLHE — 套装补全，每件商品融合图文/音频、LightGCN 协同向量和 ID 向量，已选几件经自注意力编码成套装向量与候选内积，两级对比学习应对冷启动和残缺输入，仅离线 (新加坡国立大学等)](./item-to-item/nus-clhe.md)
+  - [Bundle-MLLM — 套装补全做成选择题，每件商品写成标题文字加一个多模态 token（图像/音频、LightGCN 向量融合），先纯文字 LoRA 微调 LLM，再训练融合模块，仅离线 (新加坡国立大学等)](./item-to-item/nus-bundle-mllm.md)
+  - [DDBC — 套装补全，每件商品量化成 4 个 token 的语义 ID，整套排成序列做掩码离散扩散（随机遮住再还原），推理时遮住缺的几件分轮填出，DPE-Rec 的基础模型，仅离线 (新加坡国立大学等)](./item-to-item/nus-ddbc.md)
+  - [CFL — 每件商品算出 K 个搭配向量（搭配款该在的位置），候选靠近任一个即算搭配，查询用搭配向量、候选用嵌入使距离不对称，仅离线 (Appier等)](./item-to-item/appier-cfl.md)
+  - [CSA-Net — 子空间权重只由源、目标类目决定，候选按每个可能的源类目各存一份向量建 ANN 索引，部分穿搭里每件单品分别检索再平均融合，仅离线 (亚马逊)](./item-to-item/amazon-csa-net.md)
+  - [OutfitTransformer — 半套单品加写着目标类目/描述的目标 token 一起过 Transformer，输出一个查询向量 KNN 找互补单品，先兼容性预训练再用 set-wise 排序损失微调，仅离线 (亚马逊、普渡大学)](./item-to-item/amazon-outfittransformer.md)
+  - [Li 等（Pinterest Complete The Look）— 从站内穿搭拼贴图自动挖出 100 万套穿搭，三元组损失（负样本取正样本同类目）训风格向量，线上预测类目扩成互补类目后各类目内 ANN 检索，仅离线 (Pinterest)](./item-to-item/pinterest-ctl.md)
+  - [CANN — 已选几件的整图和按颜色、纹理切出的局部区域各过一组注意力，拼成缺的那件的向量与候选内积打分，仅离线 (中国科学技术大学、京东 AI 研究院等)](./item-to-item/ustc-cann.md)
+  - [TransNFCM — 每对互补类目学一个平移向量，触发单品向量加平移向量后按欧氏距离找搭配，图文编码器端到端训练，仅离线 (新加坡国立大学等)](./item-to-item/nus-transnfcm.md)
+  - [AIC — GBDT 从两件单品拼接的属性里抽跨单品规则，规则按属性交叉编码后与图像向量三项联合打分，注意力和交叉贡献给出解释，仅离线 (新加坡国立大学等)](./item-to-item/nus-aic.md)
+  - [DREP — 只用替代边和用户评分边建图，按关系做注意力传播得到商品向量，再用学出的逐维加权距离（含图文跨模态项）给搭配打分，仅离线 (新加坡国立大学等)](./item-to-item/nus-drep.md)
+  - [AKD — 人工筛出 15 条搭配规则改写学生打分作教师，注意力按样本给规则定权重，蒸馏进上下装图文内积打分网络，仅离线 (山东大学等)](./item-to-item/sdu-akd.md)
+  - [PAICM — 冻结属性分类器的属性概率当特征、上衣下装各过 MLP 内积打分，NMF 学兼容/不兼容原型做原型级 BPR，再对照最近兼容原型定位并替换不协调属性，仅离线 (山东大学等)](./item-to-item/sdu-paicm.md)
+  - [NCR — 已搭的几件用 GRU 编码、候选走 MLP，逐维相乘的语义匹配加 TF-IDF 词匹配，一个可学权重向量合成兼容分，仅离线 (沃尔玛、圣克拉拉大学等)](./item-to-item/walmart-ncr.md)
 
 - **[深度召回](./deep-retrieval/)**
   用深度模型做召回，不限架构：双塔、树状索引、图召回都在这里。
@@ -181,6 +214,7 @@
   用AI自动化算法研发循环本身：提优化方向、写代码、跑实验、闭环反馈。
   - [Astar — 模型进化机器人，自己提优化方向，GMV+4.86% (阿里)](./auto-research/ali-astar.md)
   - [A-MLE — 排序模型调优交给Agent，迭代吞吐翻几倍 (Meta)](./auto-research/meta-amle.md)
+  - [Weight Coding — 不重训，agent 直接改线上模型权重，召回 recall@10 +15 个点 (Pinterest)](./auto-research/pinterest-weight-coding.md)
 
 - **[长尾问题](./long-tail/)**
   长尾样本、稀疏特征、低频物品、新用户、新item的建模与优化。
