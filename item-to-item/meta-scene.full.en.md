@@ -1,4 +1,4 @@
-# Meta: injecting collaborative signal into a multimodal LLM encoder; I2I retrieval lifts overall watch time +3.6%
+# Meta: injecting collaborative signal into a multimodal LLM; I2I retrieval lifts overall watch time +3.6%
 
 > [中文版](meta-scene.md)
 
@@ -62,13 +62,13 @@ The auxiliary task is writing reasoning, used only during training. What the mod
 * **First, imitate the larger model's reasoning (SFT).** SFT on the prepared reasoning samples. Each sequence has two parts: (1) the two videos plus the instruction, and (2) the reason plus conclusion written by the larger model. Part (2) is the label, and the loss is computed only on each of its tokens, so the model learns to write (2) given (1). Unlike the larger model that wrote the reasoning, the input carries no yes/no label; the model has to see the conclusion from the two videos itself.
 * **Then align with real behavior using GRPO.** Training continues from the SFT-trained model, and the video pairs are the yes/no-labeled pairs from data preparation. For each pair the model writes 8 reasoning traces on its own, token by token. The conclusion is read from the "So, yes / So, no" at the end of each, and a match with the true label gets a positive reward. Extra rewards for well-formed output and complete reasoning keep the model from guessing the conclusion without writing a reason (the paper does not give how these are weighted). Among the 8 traces, those scoring above the average of these 8 become more likely and those below become less likely, and a KL constraint keeps the model from drifting too far from the SFT model.
 
-**Why this helps the embedding.** The gradient from writing reasoning also updates the shared parameters. To get the reasoning right, the model has to learn to recognize cues like creator, audience and style from frames and text. The same parameters produce the embedding, so these cues end up in the vector. In effect, the reasons behind the collaborative signal are injected into the content encoder. Reasoning learned only from SFT is capped by the larger model's ability; GRPO uses real co-engagement as the standard and can learn reasons the larger model would not come up with.
+**Why this helps the embedding.** The gradient from writing reasoning also updates the shared parameters. To get the reasoning right, the model has to learn to recognize cues like creator, audience and style from frames and text. The same parameters produce the embedding, so these cues end up in the vector. In effect, the reasons behind the collaborative signal are injected into the LLM. Reasoning learned only from SFT is capped by the larger model's ability; GRPO uses real co-engagement as the standard and can learn reasons the larger model would not come up with.
 
 ### How it differs from RLEF
 The idea is close to [RLEF](./meta-rlef.full.en.md), also from Meta: both train an LLM with collaborative signal. They differ in three ways.
 * First, what the LLM's text is for. In RLEF the profile it writes is the product, which gets embedded and used for retrieval; here the reasoning is thrown away after training and is only a training device.
 * Second, how the reward is computed. RLEF looks at how high the target apps rank in the retrieval results (DCG), aiming directly at retrieval; here only whether the yes/no conclusion is right counts, one step removed from retrieval.
-* Third, where the collaborative signal goes. In RLEF it goes into the text the LLM writes, and the encoder stays frozen; here it goes into the LLM's own parameters, and the embedding comes from this same LLM. In short, RLEF trains the LLM to write good query text, while this paper trains the LLM itself into a good encoder.
+* Third, where the collaborative signal goes. In RLEF it goes into the text the LLM writes, and the encoder stays frozen; here it goes into the LLM's own parameters, and the embedding comes from this same LLM. In short, RLEF trains the LLM to write good query text, while this paper trains the LLM itself to produce good embeddings.
 
 ### A/B
 The treatment arm only swapped the existing I2I embedding model (the item tower of a U2I two-tower model) for this paper's model. All other retrieval sources and ranking stayed the same. The test ran 6 days.
