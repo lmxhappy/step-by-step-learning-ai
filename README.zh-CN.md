@@ -11,7 +11,7 @@
 这是**解读笔记库，不是代码复现**：每篇讲清楚方法做了什么、线上 A/B 涨了多少、哪里说得比实际强。
 
 ### 🚪 按主题入口（篇数）
-[用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 69 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 3
+[用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 70 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 3
 
 另有 [早期论文清单](./paper-lists/) 15 期（2024 年 10–11 月，只列论文和一句话标签，没有解读）。
 
@@ -182,6 +182,7 @@
   - [PAICM — 冻结属性分类器的属性概率当特征、上衣下装各过 MLP 内积打分，NMF 学兼容/不兼容原型做原型级 BPR，再对照最近兼容原型定位并替换不协调属性，仅离线 (山东大学等)](./item-to-item/sdu-paicm.md)
   - [NCR — 已搭的几件用 GRU 编码、候选走 MLP，逐维相乘的语义匹配加 TF-IDF 词匹配，一个可学权重向量合成兼容分，仅离线 (沃尔玛、圣克拉拉大学等)](./item-to-item/walmart-ncr.md)
   - [RLEF — LLM 把 trigger app 的商店描述改写成三句画像，冻结编码器做 app 找 app 的召回；用户后续转化/使用的 app 在候选库里的排名（DCG）打分，先挑高分画像做 SFT、再用 GRPO 训 LLM，相当于把协同信号灌进文本召回，topline 再+2.79% (Meta)](./item-to-item/meta-rlef.md)
+  - [SCENE — 短视频 I2I 召回，Qwen3-VL-2B 出视频 embedding，共同互动对（收缩 NPMI 打分）做对比学习，训练时加辅助任务让同一模型写「两条视频为何被同一批人看」（大模型写推理蒸馏 + GRPO 对齐真实共同互动），线上只用 embedding，大盘时长+3.6% (Meta)](./item-to-item/meta-scene.md)
 
 - **[深度召回](./deep-retrieval/)**
   用深度模型做召回，不限架构：双塔、树状索引、图召回都在这里。
