@@ -5,11 +5,11 @@
 ### Paper: A Lightweight CCA-Based Framework for Complementary Product Recommendation Using Textual Embeddings (ETASR 2026)
 ### Link: https://doi.org/10.48084/etasr.18014
 ### Institution: GIET University, Nadimpalli Satyanarayana Raju Institute of Technology (India)
-### Ideas: TF-IDF, KNN candidates, category complement rules, canonical correlation analysis (CCA)
+### Ideas: TF-IDF, KNN candidates, category complement rules, linear metric learning (CCA)
 ### Area: i2i (complementary item recommendation)
 
 ## Breakdown:
-Complementary recommendation using only product titles and descriptions: after TF-IDF encoding, nearest neighbors are first retrieved by cosine, then hand-written category rules (laptop → charger, mouse, bag) filter out non-complementary categories, and finally CCA learns two linear projections that map main products and accessories into one space, where candidates are ranked by cosine.
+Complementary recommendation using only product titles and descriptions: after TF-IDF encoding, nearest neighbors are first retrieved by cosine, then hand-written category rules (laptop → charger, mouse, bag) filter out non-complementary categories, and finally CCA learns two linear projections (a form of linear metric learning) that map main products and accessories into one space, where candidates are ranked by cosine.
 
 The scenario is recommending accessories for an electronic product, e.g., a phone case, charger and earphones after buying a phone. The authors argue that ranking by text similarity mostly finds same-type products, i.e., substitutes, while accessories' text is often unlike the main product's ("phone" and "phone case" are described very differently), so a space that aligns across categories is needed.
 
@@ -22,7 +22,7 @@ Four steps in order.
 * **Category rule filtering.** Each category's complementary categories are written by hand (e.g., phone → earphones, case, screen protector), and candidates whose category isn't on the list are dropped.
 * **CCA mapping and ranking.** Three steps:
   * **Dimensionality reduction.** The TF-IDF vectors of all products (main products and accessories) are normalized, then reduced with PCA (principal component analysis). At inference, the query goes through the same PCA.
-  * **Learning projections.** Using (main product, accessory) pairs as training samples, CCA (canonical correlation analysis) learns one linear projection for the main-product side and one for the accessory side, maximizing the correlation of paired items after projection. "Lite" means solving it with truncated eigendecomposition instead of full matrix inversion.
+  * **Learning projections (metric learning).** With (main product, accessory) pairs as supervision, CCA (canonical correlation analysis) learns one linear projection for the main-product side and one for the accessory side, maximizing the correlation of paired items after projection, i.e. pulling complementary pairs close in the new space, where cosine then measures distance. It amounts to a two-tower model whose towers are each a single linear layer. Only positives are used: projected values along each direction are constrained to unit variance, which replaces negatives in keeping all points from collapsing together. "Lite" means solving it with truncated eigendecomposition instead of full matrix inversion.
   * **Ranking.** The query is mapped with the main-product projection, compared by cosine with accessory-side projected vectors, and the top k are taken.
 
 ### Data and results
