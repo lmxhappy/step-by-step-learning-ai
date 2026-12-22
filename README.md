@@ -24,6 +24,10 @@ Every note answers three questions about a production system: **what the method 
 - **Fully bilingual.** Every note is written in Chinese for the WeChat newsletter **稳扎稳打学AI** (10,000+ subscribers) and ships with a complete English version next to it, with the suffix `.full.en.md`.
 - **Notes, not code.** This is a reading repo, not a reproduction repo. The value is in the judgement calls, not in runnable demos.
 
+## 📅 2026 in review
+
+[**I read 66 industry recommender papers this year: 8 trends from 2026**](./year-review/2026.full.en.md) ([中文](./year-review/2026.md)) — generative recommendation became the largest topic, Semantic IDs became infrastructure, LLMs moved offline to act as teachers, the SFT + RL recipe moved into recommendation, and agents started running model iteration.
+
 ## 🚀 Start here
 
 New to the repo? These three reading paths are the fastest way in:

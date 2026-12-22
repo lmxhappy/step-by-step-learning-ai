@@ -10,6 +10,9 @@
 **300+ 篇搜广推论文解读，16 个方向，2024 年 10 月起持续更新。**
 这是**解读笔记库，不是代码复现**：每篇讲清楚方法做了什么、线上 A/B 涨了多少、哪里说得比实际强。
 
+### 📅 2026 年度趋势总结
+[**读完66篇大厂推荐论文，我看到2026年的8个趋势**](./year-review/2026.md)（[English](./year-review/2026.full.en.md)）：生成式推荐成了最大的方向，语义 ID 成了基础设施，LLM 退到线下当老师，SFT + 强化学习进入推荐，Agent 开始替人做算法迭代。
+
 ### 🚪 按主题入口（篇数）
 [用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 70 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 3
 
