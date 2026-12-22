@@ -14,7 +14,7 @@
 [**读完66篇大厂推荐论文，我看到2026年的8个趋势**](./year-review/2026.md)（[English](./year-review/2026.full.en.md)）：生成式推荐成了最大的方向，语义 ID 成了基础设施，LLM 退到线下当老师，SFT + 强化学习进入推荐，Agent 开始替人做算法迭代。
 
 ### 🚪 按主题入口（篇数）
-[用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 70 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 3
+[用户行为序列建模](./behavior-sequence-modeling/) 54 · [生成式推荐](./generative-recommendation/) 45 · [LLM4Rec](./llm4rec/) 42 · [深度召回](./deep-retrieval/) 36 · [多任务学习](./multi-task-learning/) 20 · [SID](./sid/) 18 · [特征交叉](./feature-cross/) 18 · [跨域](./cross-domain-recommendation/) 16 · [长尾问题](./long-tail/) 17 · [损失函数](./loss-func/) 15 · [ML Infra](./ml-infra/) 12 · [表示质量](./representation-quality/) 8 · [图推荐](./graph-recommendation/) 7 · [I2I推荐](./item-to-item/) 70 · [特征选择](./feature-selection/) 3 · [Auto Research](./auto-research/) 3 · [重排](./reranking/) 1
 
 另有 [早期论文清单](./paper-lists/) 15 期（2024 年 10–11 月，只列论文和一句话标签，没有解读）。
 
@@ -55,7 +55,7 @@
 |---|---|---|
 | **任务范式** | 怎么做推荐 | [生成式推荐](./generative-recommendation/) · [LLM4Rec](./llm4rec/) |
 | **表示层** | item / user 怎么表示 | [SID](./sid/) · [表示质量](./representation-quality/) |
-| **模型结构** | 网络怎么搭 | [用户行为序列建模](./behavior-sequence-modeling/) · [特征交叉](./feature-cross/) · [深度召回](./deep-retrieval/) · [图推荐](./graph-recommendation/) |
+| **模型结构** | 网络怎么搭 | [用户行为序列建模](./behavior-sequence-modeling/) · [特征交叉](./feature-cross/) · [深度召回](./deep-retrieval/) · [重排](./reranking/) · [图推荐](./graph-recommendation/) |
 | **数据与特征** | 喂什么进去 | [特征选择](./feature-selection/) |
 | **训练目标** | 优化什么 | [损失函数](./loss-func/) · [多任务学习](./multi-task-learning/) |
 | **业务场景** | 用在哪 | [跨域](./cross-domain-recommendation/) · [I2I推荐](./item-to-item/) |
@@ -194,6 +194,10 @@
   - [HSNN — 深度召回，业务指标+3% (Meta)](./deep-retrieval/meta-hsnn.md)
   - [RankGraph — 聚类用于图召回，降本增效 (Meta)](./deep-retrieval/meta-rankgraph.md)
   - [PAIR — 小场景的向量召回，场景定制带来增益，CTR+7.5% (LinkedIn)](./deep-retrieval/linkedin-pair.md) · [EN](./deep-retrieval/linkedin-pair.full.en.md)
+
+- **[重排](./reranking/)**
+  精排之后、下发之前，考虑列表内 item 之间的相互影响（重复、互补、多样性），决定最终展示顺序。
+  - [GCR — 拿已选 item 做条件逐个打分重排，时长+0.60% (Meta)](./reranking/meta-gcr.md) · [EN](./reranking/meta-gcr.full.en.md)
 
 - **[图推荐](./graph-recommendation/)**
   用图结构（用户-物品图、异构图等）建模推荐关系。
