@@ -18,6 +18,10 @@ The paper proposes DRSD, which treats "which relation labels should exist" as so
 ### Model architecture
 The model predicts the probability that a user who just read the query article clicks the target article. It first decides what relation the pair has, then predicts the click with a model dedicated to that relation.
 
+![pic](../imgs/drsd-news-arch.png)
+
+(Schematic drawn from the paper's description; the paper has no architecture figure. Labels in the figure are in Chinese. Left: the model when the label set is fixed. Right: the loop that changes the label set and retrains the model each round.)
+
 An example (my own, not from the paper): the query article is "Typhoon makes landfall in Zhejiang"; the candidate "Why there are so many typhoons this year" is Background, and "Latest typhoon track" is Update. Whether a user clicks follows different patterns under different relations, so each relation gets its own click model.
 
 **Input features.** Each article's title and abstract are encoded with Sentence-BERT, plus pair features such as entity overlap, category and time. The relation classifier and the relation experts below are all LightGBM and use the same features.
@@ -26,10 +30,10 @@ An example (my own, not from the paper): the query article is "Typhoon makes lan
 A multiclass model that outputs the probability of the pair belonging to each relation (e.g., Background 0.7, Update 0.2, Unknown 0.1); the paper calls it the gate. The classes are the current label set plus Unknown, and its training labels come from the LLM's annotations (see step (2) in the next section). Unknown holds pairs that no existing label fits, so while the label set is incomplete those pairs aren't forced into an ill-fitting relation.
 
 #### Relation experts
-One binary CTR model per relation (Unknown included). During training each sample goes only to the expert of its own relation (the paper calls this hard routing): the Background expert sees only Background samples, the Update expert only Update samples. That way each expert learns its own click pattern instead of all of them becoming the same generic model.
+One binary CTR model per relation (Unknown included). Training uses hard routing: each sample carries the relation the LLM labeled it with and is used to train only that one expert (the Background expert sees only Background samples, the Update expert only Update samples). So the Background expert learns the click pattern under the Background relation, and the experts don't all become the same generic model.
 
 #### Final click probability
-The relation classifier's probabilities serve as weights on the experts' click probabilities, which are then summed. In the example above, final click probability = 0.7 × Background expert's click probability + 0.2 × Update expert's + 0.1 × Unknown expert's.
+At use time it is soft weighting: every expert gives a click probability, and they are summed with the relation classifier's probabilities as weights. There is no LLM label at this point, so the true relation of the pair is unknown and only the classifier's probabilities are available; hence every expert scores, as in "it looks 70% like Background, so listen 70% to the Background expert". In the example above, final click probability = 0.7 × Background expert's click probability + 0.2 × Update expert's + 0.1 × Unknown expert's.
 
 ### Each round: change the label set, retrain the network
 The section above is the network for a fixed label set. The label set determines how many classes the relation classifier has and how many experts there are; the iteration is an outer loop around network training that changes the label set and retrains the network once per round. Of the four steps, (1) uses the current network's predictions to pick samples, (2) adds new labels (so the network gains new classes and new experts), (3) retrains the network, and (4) removes experts one at a time and checks validation loss to decide which labels to delete (so the network shrinks). There is no two-stage "train the network first, then iterate" setup; the loop runs from the start. Round 0 trains the first network with the two hand-given labels (Background, Update), without calling the LLM; from round 1 on, every round runs the four steps below, and the network retrained in each round can be used for recommendation directly (the paper evaluates each round on the test set).
